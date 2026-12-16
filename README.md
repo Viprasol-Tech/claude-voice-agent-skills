@@ -2,7 +2,9 @@
 
 <img src=".github/social-preview.png" alt="Claude Voice Agent Skills: Claude Code skills for AI phone agents that answer fast, sound human and stay legal." width="100%">
 
-### Claude Code skills for building AI phone and voice agents
+# Claude Voice Agent Skills: AI Phone Calls That Work
+
+Claude Code skills for building AI phone and voice agents.
 
 **Architecture · Twilio / Plivo / Exotel · Pipecat & LiveKit · prompting for speech · latency · testing · TCPA / TRAI / EU AI Act · mu-law audio**<br>
 The things that make voice agents fail on real calls, handled while you build.
@@ -13,7 +15,7 @@ The things that make voice agents fail on real calls, handled while you build.
 [![Skills](https://img.shields.io/badge/skills-7-765820?style=for-the-badge)](#-whats-inside)
 [![CI](https://img.shields.io/github/actions/workflow/status/Viprasol-Tech/claude-voice-agent-skills/ci.yml?branch=main&style=for-the-badge&label=tests)](https://github.com/Viprasol-Tech/claude-voice-agent-skills/actions/workflows/ci.yml)
 
-[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Examples](#-just-ask) · [Scripts](#-bundled-scripts) · [Changelog](CHANGELOG.md)
+[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Examples](#-just-ask) · [Scripts](#-bundled-scripts) · [Questions](#-questions-people-ask) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -66,7 +68,15 @@ Want every Viprasol plugin? Add the [Viprasol marketplace](https://github.com/Vi
 `claude plugin marketplace add Viprasol-Tech/claude-plugins`, then
 `claude plugin install <plugin>@viprasol`.
 
-**Option B: installer** (copies the skills to `~/.claude/skills`)
+**Option B: the open `skills` installer** ([skills.sh](https://skills.sh), needs Node.js)
+
+```bash
+npx skills add Viprasol-Tech/claude-voice-agent-skills --agent claude-code
+```
+
+Choose all skills when it asks: some of them share a script.
+
+**Option C: installer** (copies the skills to `~/.claude/skills`)
 
 ```bash
 git clone https://github.com/Viprasol-Tech/claude-voice-agent-skills
@@ -101,6 +111,30 @@ wrote 8000 bytes (1.00 s of 8 kHz mu-law)
 $ python voice_audio.py frames --rate 8000 --ms 20
 20 ms of 8000 Hz mulaw = 160 bytes (216 chars base64)
 ```
+
+## ❓ Questions people ask
+
+### Does the US TCPA apply to AI voice agents making phone calls?
+
+Yes. FCC Declaratory Ruling FCC 24-17 of February 2024 treats AI voices as artificial or prerecorded voice, so every robocall rule applies. Telemarketing needs prior express written consent. Solicitation calls are limited to 8 am to 9 pm in the called party's local time. Damages are $500 per call, up to $1,500 if wilful.
+[More on this](plugins/voice-agents/skills/calling-compliance/SKILL.md)
+
+### How quickly must an AI voice agent honour a TCPA opt-out or consent revocation?
+
+Within 10 business days, and consent can be revoked by any reasonable means. FCC Report and Order FCC 26-67, effective around 25 November 2026, lets callers designate an exclusive revocation method if clearly disclosed. A further proposal would shorten 10 to 7 business days, as of November 2026.
+[More on this](plugins/voice-agents/skills/calling-compliance/SKILL.md)
+
+### Why does my Twilio Media Stream audio sound like static?
+
+Static usually means PCM was sent where mu-law is expected, or a WAV header was left in the payload. Twilio Media Streams audio is `audio/x-mulaw`, 8000 Hz, mono. When sending audio back, use raw mu-law bytes only, with no WAV header.
+[More on this](plugins/voice-agents/skills/telephony-integration/SKILL.md)
+
+### Do AI voice calls in India need to be declared to the telecom operator?
+
+Yes. Under the Third Amendment 2026 to the TRAI rules, notified 18 September 2026, autodialled, prerecorded and AI-voice calls are A2P and must be declared in advance, with their number ranges, to the originating operator. Undeclared automated calls count as spam. 5 or more flagged numbers in 10 days can trigger restriction or disconnection.
+[More on this](plugins/voice-agents/skills/calling-compliance/SKILL.md)
+
+Answers come from the linked skills, checked in November and December 2026. Rules, fees and limits change, so confirm one before you rely on it.
 
 ## 🗂️ Repository layout
 
