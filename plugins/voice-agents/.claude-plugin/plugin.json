@@ -1,7 +1,7 @@
 {
   "name": "voice-agents",
   "displayName": "Voice Agents",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Claude Code skills for AI phone and voice agents: cascaded vs. speech-to-speech architecture, Pipecat and LiveKit, Twilio Media Streams, Plivo and Exotel streaming, barge-in, prompting for speech and Hinglish, per-stage latency budgets, testing and monitoring, TCPA / TRAI / EU AI Act / PECR compliance, and G.711 mu-law audio handling.",
   "author": {
     "name": "Viprasol Tech",
